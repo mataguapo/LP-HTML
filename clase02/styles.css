@@ -1,0 +1,162 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+
+body{
+   background-color: #fbe3b5;    
+}
+
+.logo{
+    width: 120px;
+    margin-left: 50px;
+    animation: caer 1.5s ease-out forwards,
+    latido 1.5 
+}
+
+ul{
+    background-color: #fefefe;
+    list-style-type: none;
+    font-family: Arial, Helvetica, sans-serif;
+    padding: 10px 40px 10px 60px;
+    border-radius: 20px 0px 0px 20px;
+}
+
+li{
+    display: inline;
+    font-size: 9pt;
+    margin-left: 15px;
+}
+
+.header{   
+    display: flex;
+    justify-content: space-between;
+    padding-top: 30px;
+}
+
+.main{
+    display: flex;
+}
+
+.texto{
+    margin-left: 50px;
+    margin-top: 40px;
+    flex: 40%;
+    animation-name: animacion2;
+        animation-duration: 3s;
+    
+}
+.foto{
+    flex:60%;
+}
+
+.imagen{
+    width: 100%;
+    animation-name: animacion1;
+        animation-duration: 3s;
+        filter: invert(10%);
+        animation: cambiarColor 6s infinite;
+
+}
+.imagen:hover{
+    filter: none;
+}
+
+.texto h1{
+    font-size: 2.7em;
+    padding-right: 40px;
+
+}
+
+.texto p{
+   font-size: 0.8em;
+   margin-top: 25px;
+   padding-right: 40px;
+}
+
+button{
+    margin-top: 30px;
+    background-color: #f4805e;
+    border: none;
+    padding: 5px 30px 5px 30px;
+    border-radius: 15px;
+    color: #fefefe;
+    box-shadow: 0px 0px 5px black;
+
+}
+button:hover{
+    background-color: #bb897b;
+    box-shadow: 0px 0px 10px #0c0c0c;
+    animation: latido 1.5s infinite ease-in-out;
+}
+footer{
+    margin-top: 40px;
+    height: 60px;
+    background-color: #f7b44c;
+}
+a:hover{
+    background-color: #f4805e;
+    padding: 5px 10px 5px 10px;
+    color: #fefefe;
+    font-weight: bold;
+}
+@media (max-width:600px){
+    .header{
+        display:block;
+        text-align: center;
+    }
+    .main{
+        display: block;
+        text-align: center;
+    }
+    .imagen{
+        width: 80%;
+        margin-top: 30px;
+        animation-name: animacion1;
+        animation-duration: 3s;
+    }
+}
+@keyframes animacion1 {
+    0%{
+        transform: translate(600px);
+    } 
+}
+@keyframes animacion2 {
+     0%{
+        transform: translate(-400px);
+    } 
+
+}
+@keyframes caer {
+      0% {
+        transform: translateY(-200px); /* comienza fuera de pantalla */
+        opacity: 0;
+      }
+      80% {
+        transform: translateY(20px); /* un pequeño rebote */
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(0); /* posición final */
+      }
+}
+@keyframes latido {
+      0%   { transform: scale(1); }
+      25%  { transform: scale(1.1); }
+      40%  { transform: scale(0.95); }
+      60%  { transform: scale(1.1); }
+      100% { transform: scale(1); }
+}
+@keyframes cambiarColor {
+      0%   { filter: hue-rotate(0deg); }
+      10%  { filter: hue-rotate(120deg); } /* verde */
+      20%  { filter: hue-rotate(240deg); } /* azul */
+      30% { filter: hue-rotate(360deg); } /* vuelve al original */
+      40%{filter: sepia(100%);}
+      50%{filter: grayscale(100%);}
+      60%{filter: blur(50%);}
+      70%{filter: sepia(100%);}
+      80%{filter: opacity(100%);}
+      900%{filter: drop-shadow(16px 16px 20px blue);}
+      100%{filter: contrast(200%);}
+    }
